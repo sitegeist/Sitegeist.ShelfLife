@@ -79,6 +79,10 @@ class DocumentShelfLiveUpdater
         } else {
             $documentNode = FlowQuery::q($node)->closest('[instanceof Neos.Neos:Document]')->get(0);
         }
+        // Structural nodes such as the Sites root have no Document ancestor.
+        if ($documentNode === null) {
+            return;
+        }
 
         $dimensionHash = $node->getNodeData()->getDimensionsHash();
         $nodeIdentifier = $documentNode->getIdentifier();
